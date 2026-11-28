@@ -1,0 +1,5 @@
+# Local Supabase frontend configuration; never commit secrets
+.env
+.env.*
+!.env.example
+.DS_Store
