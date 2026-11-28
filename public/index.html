@@ -184,7 +184,7 @@ body{background:#f3f7f5}
  <div class="panel p-5">
   <div class="flex flex-wrap items-start justify-between gap-3">
    <div><div class="eyebrow">ADMINISTRASI AKADEMIK</div><h3 class="font-bold text-lg mt-1">Manajemen Tahun Ajaran</h3><p class="text-sm text-slate-500 mt-1">Tambah, ubah, aktifkan, dan arsipkan tahun ajaran sekolah.</p></div>
-   <button class="btn bg-emerald-700 text-white" onclick="academicYearModal()"><i data-lucide="plus" class="w-4 h-4 inline"></i> Tambah Tahun Ajaran</button>
+   <button id="addAcademicYearBtn" type="button" class="btn bg-emerald-700 text-white"><i data-lucide="plus" class="w-4 h-4 inline"></i> Tambah Tahun Ajaran</button>
   </div>
   <div class="grid md:grid-cols-3 gap-3 mt-5">
    <div class="parameter-item"><span>Tahun Ajaran Aktif</span><b id="activeYearSummary">Belum ditentukan</b></div>
@@ -204,7 +204,7 @@ body{background:#f3f7f5}
 <script src="./config.js"></script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let db=null,user=null,profile=null,teachers=[],subjects=[],competencies=[],assignments=[],scenarios=[],demands=[],activeScenario=null,simAlloc=[],charts=[];
+let db=null,user=null,profile=null,teachers=[],subjects=[],competencies=[],assignments=[],scenarios=[],demands=[],activeScenario=null,simAlloc=[],charts=[],academicYears=[];
 function toast(m){$('toast').textContent=m;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3200)}
 
 async function loadAcademicYears(){
@@ -229,9 +229,9 @@ function renderAcademicYears(){
   <td><span class="year-status ${y.is_active?'active':'inactive'}">${y.is_active?'● Aktif':'○ Arsip'}</span></td>
   <td>${y.created_at?new Date(y.created_at).toLocaleDateString('id-ID'):'-'}</td>
   <td class="whitespace-nowrap">
-   <button class="year-action text-emerald-700" onclick="academicYearModal('${y.id}')">Edit</button>
-   ${!y.is_active?`<button class="year-action text-sky-700" onclick="activateAcademicYear('${y.id}')">Aktifkan</button>`:''}
-   <button class="year-action text-rose-600" onclick="deleteAcademicYear('${y.id}')">Hapus</button>
+   <button type="button" class="year-action text-emerald-700" data-year-action="edit" data-year-id="${esc(y.id)}">Edit</button>
+   ${!y.is_active?`<button type="button" class="year-action text-sky-700" data-year-action="activate" data-year-id="${esc(y.id)}">Aktifkan</button>`:''}
+   <button type="button" class="year-action text-rose-600" data-year-action="delete" data-year-id="${esc(y.id)}">Hapus</button>
   </td></tr>`).join('');
  if(window.lucide)lucide.createIcons();
 }
@@ -278,6 +278,23 @@ async function deleteAcademicYear(id){
  const {error}=await db.from('academic_years').delete().eq('id',id);
  if(error)return toast('Gagal menghapus: '+error.message);
  await loadAcademicYears();toast('Tahun ajaran dihapus.');
+}
+
+// Binding event terpusat untuk kontrol modul Tahun Ajaran.
+function bindAcademicYearActions(){
+ const addButton=$('addAcademicYearBtn');
+ if(addButton && !addButton.dataset.bound){addButton.dataset.bound='1';addButton.addEventListener('click',()=>academicYearModal());}
+ const rows=$('academicYearRows');
+ if(rows && !rows.dataset.bound){
+  rows.dataset.bound='1';
+  rows.addEventListener('click',event=>{
+   const button=event.target.closest('[data-year-action]'); if(!button)return;
+   const id=button.dataset.yearId; if(!id)return;
+   if(button.dataset.yearAction==='edit')academicYearModal(id);
+   else if(button.dataset.yearAction==='activate')activateAcademicYear(id);
+   else if(button.dataset.yearAction==='delete')deleteAcademicYear(id);
+  });
+ }
 }
 
 function init(){
@@ -436,6 +453,7 @@ else if(type==='SimulationDemand'){let s=subjects.find(x=>x.code===String(r.subj
 async function renderUsers(){if(!isAdmin())return;let {data,error}=await db.from('profiles').select('id,username,email,role,created_at').order('created_at');if(error)return toast(error.message);$('userRows').innerHTML=(data||[]).map(x=>`<tr><td>${esc(x.username||'-')}</td><td>${esc(x.email||'-')}</td><td>${x.role==='administrator'?'Administrator':'Guest'}</td><td>${x.id===user.id?'Akun Anda':'Aktif'}</td></tr>`).join('')}
 function userModal(){if(!isAdmin())return toast('Akses ditolak');modal('Buat Akun Pengguna',`<label>Username</label><input id="uName" class="field"><label>Email</label><input id="uEmail" type="email" class="field"><label>Password sementara (minimal 8 karakter)</label><input id="uPass" type="password" class="field"><label>Peran</label><select id="uRole" class="field"><option value="guest">Guest</option><option value="administrator">Administrator (Guru BK)</option></select>`,async()=>{let body={username:$('uName').value.trim(),email:$('uEmail').value.trim(),password:$('uPass').value,role:$('uRole').value};if(!body.username||!body.email||body.password.length<8)return toast('Lengkapi data; password minimal 8 karakter');let {data,error}=await db.functions.invoke('admin-create-user',{body});if(error)return toast(error.message);if(data?.error)return toast(data.error);closeModal();toast('Akun berhasil dibuat');renderUsers()})}
 
+bindAcademicYearActions();
 init();
 </script><script>document.addEventListener('DOMContentLoaded',()=>{if(window.lucide)lucide.createIcons();});</script>
 </body></html>
