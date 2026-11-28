@@ -1,3 +1,0 @@
-fastapi==0.115.12
-ortools==9.12.4544
-pydantic==2.10.6
