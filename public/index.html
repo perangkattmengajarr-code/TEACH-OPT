@@ -21,6 +21,75 @@
 @media(max-width:900px){.sidebar{width:270px}.main{margin-left:0}.content{padding:18px}.topbar{height:66px}.dashboard-intro{align-items:flex-start;flex-direction:column}.intro-tag{align-self:flex-start}}
 @media(max-width:560px){.workflow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workflow-grid>div:last-child{grid-column:span 2}.dashboard-intro h2{font-size:21px}.content{padding:14px}.intro-tag{font-size:10px}}
 
+
+/* TEACH-OPT v6 — dashboard refinement */
+:root{--to-green:#059669;--to-dark:#064e3b;--to-ink:#123b31;--to-muted:#71847d;--to-line:#e7efeb;--to-soft:#f4f8f6}
+body{background:#f3f7f5}
+.topbar{height:70px;padding:0 28px;gap:16px;box-shadow:0 2px 12px #123b3108}
+.topbar-left{display:flex;align-items:center;gap:14px;min-width:0}
+.topbar-actions{display:flex;align-items:center;gap:12px}
+.topbar-icon-btn{width:40px;height:40px;border:1px solid #e5eee9;border-radius:13px;background:#fff;color:#087c5c;display:inline-flex;align-items:center;justify-content:center;position:relative;transition:.18s}
+.topbar-icon-btn:hover{background:#ecf8f2;border-color:#cdeadd;transform:translateY(-1px)}
+.topbar-icon-btn svg{width:19px;height:19px;stroke-width:2}
+.hamburger-btn{width:42px;height:42px;border-radius:13px;background:#f0f8f4;border:1px solid #e0eee7;color:#087c5c;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.hamburger-btn:hover{background:#e3f4eb}
+.notification-dot{position:absolute;right:8px;top:7px;width:8px;height:8px;border-radius:50%;background:#ef4444;border:2px solid white}
+.admin-chip{display:flex;align-items:center;gap:10px;padding:5px 11px 5px 6px;border:1px solid #e5eee9;border-radius:14px;background:#fbfdfc;color:#173d32;cursor:pointer}
+.admin-avatar{width:32px;height:32px;border-radius:11px;background:linear-gradient(145deg,#0c9b70,#06634c);display:grid;place-items:center;color:#fff}
+.admin-avatar svg{width:17px;height:17px}
+.admin-meta{display:flex;flex-direction:column;line-height:1.2;text-align:left}
+.admin-meta b{font-size:12px;font-weight:800}
+.admin-meta small{font-size:10px;color:#82948d;margin-top:3px}
+.admin-chevron{width:14px;height:14px;color:#7b9087;margin-left:2px}
+.main{transition:margin-left .22s ease}
+.app-shell.sidebar-collapsed .sidebar{width:82px;padding-left:13px;padding-right:13px}
+.app-shell.sidebar-collapsed .main{margin-left:82px}
+.app-shell.sidebar-collapsed .sidebar .brand-lockup>div:last-child,
+.app-shell.sidebar-collapsed .sidebar .nav-caption,
+.app-shell.sidebar-collapsed .sidebar .nav-item span,
+.app-shell.sidebar-collapsed .sidebar .sidebar-footer-text{display:none}
+.app-shell.sidebar-collapsed .sidebar .brand-lockup{justify-content:center;padding:8px 0 24px}
+.app-shell.sidebar-collapsed .sidebar .nav-item{justify-content:center;padding:13px 8px}
+.app-shell.sidebar-collapsed .sidebar .nav-item i{margin:0}
+.dashboard-intro{align-items:flex-end;margin-bottom:2px}
+.dashboard-intro h2{font-size:clamp(22px,2vw,27px);letter-spacing:-.7px;color:#123b31}
+.dashboard-intro p{font-size:13px;color:#82918b}
+.intro-tag{border:1px solid #d9eee4;background:#edf8f2;border-radius:13px;padding:11px 14px;color:#087c5c;font-size:12px;font-weight:800}
+#metrics .metric{min-height:94px;padding:16px 17px;border-radius:15px;box-shadow:0 4px 14px #153d3010;transition:transform .18s,box-shadow .18s}
+#metrics .metric:hover{transform:translateY(-2px);box-shadow:0 9px 22px #153d3016}
+#metrics .metric>div:first-child{font-size:11px;font-weight:650;letter-spacing:.15px;color:#81918a}
+#metrics .metric-num{font-size:27px;line-height:1.25;margin-top:5px;color:#123b31}
+.chart-panel{padding:19px 21px 16px;min-height:300px}
+.panel{border-radius:17px;box-shadow:0 5px 18px #173d300b;border-color:#e6eeea}
+.panel-heading h3{font-size:14px;letter-spacing:-.2px;color:#173d32}
+.panel-heading p{font-size:11px;color:#87968f;margin-top:4px}
+.panel-icon{width:36px;height:36px;border-radius:12px;background:#eaf7f0;color:#07966c;display:grid;place-items:center}
+.panel-icon svg{width:18px;height:18px}
+.workflow-grid{gap:9px}
+.workflow-grid>div{border:1px solid #e4efe9;border-radius:14px;background:linear-gradient(180deg,#f7fbf9,#fff);padding:13px 8px;min-height:91px;transition:.18s}
+.workflow-grid>div:hover{border-color:#bce5d1;background:#f0faf4;transform:translateY(-2px)}
+.workflow-grid svg{width:20px;height:20px;margin-bottom:7px;color:#07966c}
+.workflow-grid b{font-size:11px;color:#173d32}
+.workflow-grid small{font-size:9px;color:#8a9a93}
+.parameter-item{border:1px solid #e7efeb;border-radius:12px;padding:12px;background:#fbfdfc}
+.parameter-item span{font-size:10px;color:#87968f}
+.parameter-item b{font-size:13px;color:#173d32}
+#dashboardIssues:empty:after{content:"Belum ada data guru untuk ditampilkan";display:block;padding:20px;color:#94a39c;font-size:12px}
+@media(max-width:900px){
+ .topbar{height:64px;padding:0 14px}
+ .topbar-actions{gap:7px}
+ .admin-chip{padding:4px 7px}
+ .admin-meta small,.admin-chevron{display:none}
+ .app-shell.sidebar-collapsed .main{margin-left:0}
+}
+@media(max-width:520px){
+ .admin-meta b{max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .topbar-icon-btn{width:36px;height:36px}
+ .hamburger-btn{width:38px;height:38px}
+ .dashboard-intro{align-items:flex-start;flex-direction:column;gap:12px}
+ #metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 </style></head>
 <body>
 <div id="loginScreen" class="login-shell">
@@ -65,7 +134,21 @@
    <button class="logout-link" onclick="logout()"><i data-lucide="log-out"></i> Keluar dari sistem</button>
   </div>
  </aside>
- <main class="main"><header class="topbar"><div class="flex items-center gap-3"><button class="text-2xl lg:hidden" onclick="$('sidebar').classList.toggle('open')">☰</button><div><div class="text-xs text-slate-400">Sistem Perencanaan Beban Mengajar</div><h2 id="pageTitle" class="font-bold text-xl">Dashboard</h2></div></div><div class="flex items-center gap-3"><span id="connection" class="pill bg-emerald-100 text-emerald-800">Supabase</span><div class="text-sm font-semibold">● Admin Sekolah</div></div></header>
+ <main class="main"><header class="topbar">
+  <div class="topbar-left">
+    <button class="hamburger-btn" aria-label="Buka/tutup navigasi" title="Buka/tutup navigasi" onclick="toggleTeachOptSidebar()"><i data-lucide="menu"></i></button>
+    <div><div class="text-xs text-slate-400">Sistem Perencanaan Beban Mengajar</div><h2 id="pageTitle" class="font-bold text-xl">Dashboard</h2></div>
+  </div>
+  <div class="topbar-actions">
+    <span id="connection" class="pill bg-emerald-100 text-emerald-800">Supabase</span>
+    <button class="topbar-icon-btn" aria-label="Notifikasi" title="Notifikasi" onclick="showTeachOptNotifications()"><i data-lucide="bell"></i><span class="notification-dot"></span></button>
+    <button class="admin-chip" type="button" onclick="showTeachOptProfile()" aria-label="Profil administrator">
+      <span class="admin-avatar"><i data-lucide="shield-check"></i></span>
+      <span class="admin-meta"><b id="topbarAdminName">Administrator</b><small>Administrator Sekolah</small></span>
+      <i data-lucide="chevron-down" class="admin-chevron"></i>
+    </button>
+  </div>
+</header>
  <div class="content">
   <section id="page-dashboard" class="page active space-y-5">
    <div class="dashboard-intro"><div><div class="eyebrow">OVERVIEW SEKOLAH</div><h2>Ringkasan Operasional</h2><p>Pantau distribusi beban mengajar dan kesiapan data akademik dalam satu tampilan.</p></div><div class="intro-tag"><i data-lucide="calendar-check"></i> Tahun Ajaran 2026 / 2027</div></div>
@@ -113,6 +196,24 @@ function teacherTotals(){let m={};teachers.forEach(t=>m[t.id]={actual:0,sim:0});
 function status(v){return v<24?'Kurang':v<=32?'Sesuai':v<=36?'Mendekati batas':'Lebih'}
 function renderTeachers(){let q=($('teacherSearch')?.value||'').toLowerCase();$('teacherRows').innerHTML=teachers.filter(t=>(t.name+' '+(t.nip||'')).toLowerCase().includes(q)).map(t=>`<tr><td>${esc(t.name)}</td><td>${esc(t.nip||'-')}</td><td>${esc(t.employment_status||'-')}</td><td><button class="text-emerald-700" onclick="teacherModal('${t.id}')">Edit</button> · <button class="text-rose-600" onclick="del('teachers','${t.id}')">Hapus</button></td></tr>`).join('')}
 function renderAnalysis(){let m=teacherTotals();$('analysisRows').innerHTML=teachers.map(t=>{let a=m[t.id],v=a.actual+a.sim;return `<tr><td>${esc(t.name)}</td><td>${a.actual}</td><td>${a.sim}</td><td><b>${v}</b></td><td>${Math.max(0,24-v)}</td><td>${Math.max(0,36-v)}</td><td><span class="pill ${v<24||v>36?'bg-rose-100 text-rose-700':v>32?'bg-amber-100 text-amber-800':'bg-emerald-100 text-emerald-700'}">${status(v)}</span></td></tr>`}).join('')}
+
+function toggleTeachOptSidebar(){
+  const shell=document.querySelector('.app-shell');
+  const side=$('sidebar');
+  if(window.innerWidth<=900){side.classList.toggle('open');}
+  else{shell.classList.toggle('sidebar-collapsed');}
+  if(window.lucide)lucide.createIcons();
+}
+function showTeachOptNotifications(){
+  const msg='Belum ada notifikasi baru. Informasi validasi data dan hasil simulasi akan muncul di sini.';
+  if(typeof toast==='function')toast(msg);else alert(msg);
+}
+function showTeachOptProfile(){
+  const name=($('topbarAdminName')?.textContent||'Administrator').trim();
+  const msg='Akun aktif: '+name+'\\nPeran: Administrator Sekolah';
+  if(typeof toast==='function')toast(msg);else alert(msg);
+}
+
 function renderDashboard(){let m=teacherTotals(),v=teachers.map(t=>m[t.id].actual+m[t.id].sim),n=[v.filter(x=>x<24).length,v.filter(x=>x>=24&&x<=36).length,v.filter(x=>x>36).length];let metrics=[['Total Guru',teachers.length],['Total Mapel',subjects.length],['Total JP Aktual',assignments.reduce((s,a)=>s+ +a.jp,0)],['Guru Sesuai',n[1]],['Guru Kurang',n[0]],['Guru Lebih',n[2]]];$('metrics').innerHTML=metrics.map(x=>`<div class="metric"><div class="text-xs text-slate-500">${x[0]}</div><div class="metric-num">${x[1]}</div></div>`).join('');$('dashboardIssues').innerHTML=teachers.filter(t=>m[t.id].actual+m[t.id].sim<24||m[t.id].actual+m[t.id].sim>36).map(t=>`<tr><td>${esc(t.name)}</td><td>${m[t.id].actual+m[t.id].sim} JP</td><td>${status(m[t.id].actual+m[t.id].sim)}</td></tr>`).join('');charts.forEach(c=>c.destroy());charts=[];charts.push(new Chart($('statusChart'),{type:'doughnut',data:{labels:['Kurang','Sesuai','Lebih'],datasets:[{data:n,backgroundColor:['#f59e0b','#059669','#ef4444']}]},options:{maintainAspectRatio:false}}));let grades=['X','XI','XII'].map(g=>assignments.filter(a=>a.grade===g).reduce((s,a)=>s+ +a.jp,0));charts.push(new Chart($('gradeChart'),{type:'bar',data:{labels:['Kelas X','Kelas XI','Kelas XII'],datasets:[{label:'JP aktual',data:grades,backgroundColor:'#047857'}]},options:{maintainAspectRatio:false,scales:{y:{beginAtZero:true}}}}))}
 function modal(title,body,fn){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalSave').onclick=fn;$('modal').classList.remove('hidden')}function closeModal(){$('modal').classList.add('hidden')}
 async function save(t,row,id){if(!isAdmin())return toast('Hanya Administrator yang dapat mengubah data.');let q=id?db.from(t).update(row).eq('id',id):db.from(t).insert(row);let {error}=await q;if(error)throw error;closeModal();await refresh();toast('Data tersimpan')}
