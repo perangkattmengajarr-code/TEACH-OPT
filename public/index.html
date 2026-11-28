@@ -94,6 +94,18 @@ body{background:#f3f7f5}
 /* Hide the textual Supabase connection badge in the top navigation */
 .topbar #connection{display:none!important}
 
+
+/* v7 academic-year administration */
+.sidebar-bottom{padding-top:14px}
+.sidebar-bottom .logout-link{margin-top:0}
+#page-academic-years .table-wrap{overflow-x:auto}
+#page-academic-years table{min-width:700px}
+#page-academic-years .year-status{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800}
+#page-academic-years .year-status.active{background:#dcfce7;color:#047857}
+#page-academic-years .year-status.inactive{background:#f1f5f9;color:#64748b}
+#page-academic-years .year-action{font-size:12px;font-weight:700;padding:6px 9px;border-radius:8px}
+#page-academic-years .year-action:hover{background:#f0f8f4}
+
 </style></head>
 <body>
 <div id="loginScreen" class="login-shell">
@@ -131,12 +143,10 @@ body{background:#f3f7f5}
    <div class="nav-caption nav-caption-spaced">Administrasi</div>
    <button class="nav-item" data-page="reports"><i data-lucide="file-chart-column"></i><span>Laporan</span></button>
    <button class="nav-item" data-page="imports"><i data-lucide="file-spreadsheet"></i><span>Import / Ekspor</span></button>
-   <button class="nav-item admin-only" data-page="users"><i data-lucide="shield-user"></i><span>Manajemen Akun</span></button>
+   <button class="nav-item admin-only" data-page="academic-years"><i data-lucide="calendar-range"></i><span>Tahun Ajaran</span></button>
+    <button class="nav-item admin-only" data-page="users"><i data-lucide="shield-user"></i><span>Manajemen Akun</span></button>
   </nav>
-  <div class="sidebar-bottom"><div class="academic-card"><div class="academic-icon"><i data-lucide="calendar-days"></i></div><div><span>Tahun Ajaran</span><b>2026 / 2027</b></div></div>
-   <div class="system-rule"><div class="rule-title">Parameter Sistem</div><b>24–36 JP / minggu</b><p>Kapasitas kelompok: 36 siswa</p><p>Pilihan X: 3 JP · XI/XII: 5 JP</p></div>
-   <button class="logout-link" onclick="logout()"><i data-lucide="log-out"></i> Keluar dari sistem</button>
-  </div>
+  <div class="sidebar-bottom"><button class="logout-link" onclick="logout()"><i data-lucide="log-out"></i> Keluar dari sistem</button></div>
  </aside>
  <main class="main"><header class="topbar">
   <div class="topbar-left">
@@ -155,7 +165,7 @@ body{background:#f3f7f5}
 </header>
  <div class="content">
   <section id="page-dashboard" class="page active space-y-5">
-   <div class="dashboard-intro"><div><div class="eyebrow">OVERVIEW SEKOLAH</div><h2>Ringkasan Operasional</h2><p>Pantau distribusi beban mengajar dan kesiapan data akademik dalam satu tampilan.</p></div><div class="intro-tag"><i data-lucide="calendar-check"></i> Tahun Ajaran 2026 / 2027</div></div>
+   <div class="dashboard-intro"><div><div class="eyebrow">OVERVIEW SEKOLAH</div><h2>Ringkasan Operasional</h2><p>Pantau distribusi beban mengajar dan kesiapan data akademik dalam satu tampilan.</p></div><div class="intro-tag"><i data-lucide="calendar-check"></i> <span id="dashboardAcademicYear">Tahun Ajaran belum diatur</span></div></div>
    <div class="grid grid-cols-2 xl:grid-cols-6 gap-3" id="metrics"></div>
    <div class="grid xl:grid-cols-2 gap-4"><div class="panel chart-panel"><div class="panel-heading"><div><h3>Status Beban Mengajar Guru</h3><p>Distribusi guru berdasarkan rentang beban 24–36 JP</p></div><span class="panel-icon"><i data-lucide="chart-pie"></i></span></div><div class="h-64 mt-3"><canvas id="statusChart"></canvas></div></div><div class="panel chart-panel"><div class="panel-heading"><div><h3>Rekap Total JP per Jenjang</h3><p>Perbandingan alokasi jam pelajaran per tingkat</p></div><span class="panel-icon"><i data-lucide="chart-column"></i></span></div><div class="h-64 mt-3"><canvas id="gradeChart"></canvas></div></div></div>
    <div class="grid xl:grid-cols-2 gap-4"><div class="panel p-5"><div class="panel-heading"><div><h3>Guru dengan Beban Tidak Ideal</h3><p>Perlu tindak lanjut pada distribusi aktual</p></div><span class="status-dot"></span></div><div class="table-wrap mt-3"><table><thead><tr><th>Guru</th><th>JP Aktual</th><th>Status</th></tr></thead><tbody id="dashboardIssues"></tbody></table></div></div><div class="panel p-5"><div class="panel-heading"><div><h3>Alur Kerja TEACH-OPT</h3><p>Alur pengelolaan data hingga rekomendasi distribusi</p></div><span class="panel-icon"><i data-lucide="workflow"></i></span></div><div class="workflow-grid"><div><i data-lucide="database"></i><b>Input Data</b><small>Aktual & pilihan</small></div><div><i data-lucide="git-branch"></i><b>Simulasi XI</b><small>Pilihan siswa</small></div><div><i data-lucide="sliders-horizontal"></i><b>Optimasi</b><small>Kompetensi guru</small></div><div><i data-lucide="chart-no-axes-combined"></i><b>Analisis</b><small>Beban mengajar</small></div><div><i data-lucide="file-check-2"></i><b>Laporan</b><small>Ekspor hasil</small></div></div></div></div>
@@ -169,7 +179,24 @@ body{background:#f3f7f5}
   <section id="page-analysis" class="page"><div class="panel p-5"><h3 class="font-bold text-lg">Analisis Beban Guru</h3><div class="table-wrap mt-4"><table><thead><tr><th>Guru</th><th>JP Aktual</th><th>JP Simulasi XI</th><th>Total Proyeksi</th><th>Kurang ke 24</th><th>Sisa ke 36</th><th>Status</th></tr></thead><tbody id="analysisRows"></tbody></table></div><p class="text-xs text-slate-500 mt-3">Kelompok dibentuk berdasarkan proyeksi pilihan siswa, bukan untuk menciptakan jam guru.</p></div></section>
   <section id="page-reports" class="page"><div class="panel p-5"><h3 class="font-bold">Laporan</h3><p class="text-sm text-slate-500 mt-1">Ekspor ringkasan beban mengajar dan proyeksi simulasi.</p><div class="flex flex-wrap gap-2 mt-4"><button class="btn btn-primary" onclick="exportWorkload()">Ekspor Analisis Beban CSV</button><button class="btn bg-emerald-50 text-emerald-800" onclick="exportAssignments()">Ekspor Distribusi Aktual CSV</button></div></div></section>
   <section id="page-users" class="page admin-only"><div class="panel p-5"><div class="flex justify-between gap-3"><div><h3 class="font-bold text-lg">Manajemen Akun</h3><p class="text-xs text-slate-500">Khusus Administrator (Guru BK).</p></div><button class="btn btn-primary" onclick="userModal()">+ Buat Akun</button></div><div class="table-wrap mt-4"><table><thead><tr><th>Username</th><th>Email</th><th>Peran</th><th>Status</th></tr></thead><tbody id="userRows"></tbody></table></div></div></section>
-  <section id="page-imports" class="page"><div class="panel p-5"><h3 class="font-bold">Import / Ekspor Excel</h3><p class="text-sm text-slate-500 mt-1">Impor data master dan proyeksi menggunakan template. Urutan: guru, mapel, kompetensi, distribusi aktual, proyeksi XI.</p><div id="importCards" class="grid md:grid-cols-2 gap-3 mt-4"></div></div></section>
+  
+<section id="page-academic-years" class="page admin-only">
+ <div class="panel p-5">
+  <div class="flex flex-wrap items-start justify-between gap-3">
+   <div><div class="eyebrow">ADMINISTRASI AKADEMIK</div><h3 class="font-bold text-lg mt-1">Manajemen Tahun Ajaran</h3><p class="text-sm text-slate-500 mt-1">Tambah, ubah, aktifkan, dan arsipkan tahun ajaran sekolah.</p></div>
+   <button class="btn bg-emerald-700 text-white" onclick="academicYearModal()"><i data-lucide="plus" class="w-4 h-4 inline"></i> Tambah Tahun Ajaran</button>
+  </div>
+  <div class="grid md:grid-cols-3 gap-3 mt-5">
+   <div class="parameter-item"><span>Tahun Ajaran Aktif</span><b id="activeYearSummary">Belum ditentukan</b></div>
+   <div class="parameter-item"><span>Total Tahun Ajaran</span><b id="academicYearCount">0</b></div>
+   <div class="parameter-item"><span>Status Pengelolaan</span><b>Administrator</b></div>
+  </div>
+  <div class="table-wrap mt-5"><table><thead><tr><th>Tahun Ajaran</th><th>Periode</th><th>Status</th><th>Dibuat</th><th>Aksi</th></tr></thead><tbody id="academicYearRows"></tbody></table></div>
+  <p class="text-xs text-slate-400 mt-3">Catatan: hanya satu tahun ajaran dapat berstatus aktif. Tahun ajaran aktif tidak dapat dihapus sebelum tahun ajaran lain diaktifkan.</p>
+ </div>
+</section>
+
+<section id="page-imports" class="page"><div class="panel p-5"><h3 class="font-bold">Import / Ekspor Excel</h3><p class="text-sm text-slate-500 mt-1">Impor data master dan proyeksi menggunakan template. Urutan: guru, mapel, kompetensi, distribusi aktual, proyeksi XI.</p><div id="importCards" class="grid md:grid-cols-2 gap-3 mt-4"></div></div></section>
  </div></main>
 </div>
 <div id="modal" class="modal-bg hidden"><div class="modal-card"><div class="flex justify-between items-center"><h3 id="modalTitle" class="font-bold text-lg"></h3><button onclick="closeModal()">✕</button></div><div id="modalBody" class="space-y-3 mt-4"></div><div class="flex justify-end gap-2 mt-5"><button class="btn bg-slate-100" onclick="closeModal()">Batal</button><button id="modalSave" class="btn btn-primary">Simpan</button></div></div></div>
@@ -179,6 +206,80 @@ body{background:#f3f7f5}
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let db=null,user=null,profile=null,teachers=[],subjects=[],competencies=[],assignments=[],scenarios=[],demands=[],activeScenario=null,simAlloc=[],charts=[];
 function toast(m){$('toast').textContent=m;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3200)}
+
+async function loadAcademicYears(){
+ if(!db||!user)return;
+ const {data,error}=await db.from('academic_years').select('*').order('start_year',{ascending:false});
+ if(error){console.warn('Academic years:',error.message);return}
+ academicYears=data||[];
+ renderAcademicYears();
+}
+function activeAcademicYear(){return academicYears.find(x=>x.is_active)||null}
+function renderAcademicYears(){
+ const active=activeAcademicYear();
+ const label=active?`${active.start_year} / ${active.end_year}`:'Tahun Ajaran belum diatur';
+ const dash=$('dashboardAcademicYear');if(dash)dash.textContent=active?`Tahun Ajaran ${label}`:label;
+ const summary=$('activeYearSummary');if(summary)summary.textContent=active?label:'Belum ditentukan';
+ const count=$('academicYearCount');if(count)count.textContent=String(academicYears.length);
+ const rows=$('academicYearRows');if(!rows)return;
+ if(!academicYears.length){rows.innerHTML='<tr><td colspan="5" class="text-center text-slate-400 py-8">Belum ada data tahun ajaran. Klik Tambah Tahun Ajaran untuk memulai.</td></tr>';return}
+ rows.innerHTML=academicYears.map(y=>`<tr>
+  <td><b>${esc(String(y.start_year)+' / '+String(y.end_year))}</b>${y.notes?`<div class="text-xs text-slate-400 mt-1">${esc(y.notes)}</div>`:''}</td>
+  <td>${esc(String(y.start_year))}–${esc(String(y.end_year))}</td>
+  <td><span class="year-status ${y.is_active?'active':'inactive'}">${y.is_active?'● Aktif':'○ Arsip'}</span></td>
+  <td>${y.created_at?new Date(y.created_at).toLocaleDateString('id-ID'):'-'}</td>
+  <td class="whitespace-nowrap">
+   <button class="year-action text-emerald-700" onclick="academicYearModal('${y.id}')">Edit</button>
+   ${!y.is_active?`<button class="year-action text-sky-700" onclick="activateAcademicYear('${y.id}')">Aktifkan</button>`:''}
+   <button class="year-action text-rose-600" onclick="deleteAcademicYear('${y.id}')">Hapus</button>
+  </td></tr>`).join('');
+ if(window.lucide)lucide.createIcons();
+}
+function academicYearModal(id){
+ if(!isAdmin())return toast('Hanya Administrator yang dapat mengelola tahun ajaran.');
+ const y=academicYears.find(x=>x.id===id)||{};
+ const current=activeAcademicYear();
+ const sy=y.start_year??(current?Number(current.start_year):2026);
+ const ey=y.end_year??(Number(sy)+1);
+ modal(id?'Edit Tahun Ajaran':'Tambah Tahun Ajaran',`
+  <div class="grid grid-cols-2 gap-3">
+   <div><label>Tahun Mulai</label><input id="yearStart" type="number" min="2000" max="2098" value="${sy}" required></div>
+   <div><label>Tahun Selesai</label><input id="yearEnd" type="number" min="2001" max="2099" value="${ey}" required></div>
+  </div>
+  <div class="mt-3"><label>Catatan (opsional)</label><input id="yearNotes" maxlength="180" value="${esc(y.notes||'')}" placeholder="Contoh: Tahun ajaran reguler"></div>
+  <label class="flex items-center gap-2 mt-4"><input id="yearActive" type="checkbox" ${y.is_active||(!id&&!current)?'checked':''}> Jadikan tahun ajaran aktif</label>
+ `,async()=>{
+  try{
+   const start=Number($('yearStart').value),end=Number($('yearEnd').value);
+   if(!Number.isInteger(start)||!Number.isInteger(end)||start<2000||end!==start+1||end>2099)return toast('Tahun selesai harus satu tahun setelah tahun mulai.');
+   const row={start_year:start,end_year:end,notes:$('yearNotes').value.trim(),is_active:$('yearActive').checked};
+   if(row.is_active){const {error}=await db.from('academic_years').update({is_active:false}).neq('id',id||'00000000-0000-0000-0000-000000000000');if(error)throw error}
+   const q=id?db.from('academic_years').update(row).eq('id',id):db.from('academic_years').insert(row);
+   const {error}=await q;if(error)throw error;
+   closeModal();await loadAcademicYears();toast('Tahun ajaran berhasil disimpan.');
+  }catch(e){toast('Gagal menyimpan: '+e.message)}
+ });
+}
+async function activateAcademicYear(id){
+ if(!isAdmin())return toast('Akses khusus Administrator');
+ try{
+  const {error:offError}=await db.from('academic_years').update({is_active:false}).neq('id',id);
+  if(offError)throw offError;
+  const {error:onError}=await db.from('academic_years').update({is_active:true}).eq('id',id);
+  if(onError)throw onError;
+  await loadAcademicYears();toast('Tahun ajaran aktif diperbarui.');
+ }catch(e){toast('Gagal mengaktifkan: '+e.message)}
+}
+async function deleteAcademicYear(id){
+ if(!isAdmin())return toast('Akses khusus Administrator');
+ const y=academicYears.find(x=>x.id===id);if(!y)return;
+ if(y.is_active)return toast('Tahun ajaran aktif tidak dapat dihapus. Aktifkan tahun ajaran lain terlebih dahulu.');
+ if(!confirm(`Hapus tahun ajaran ${y.start_year} / ${y.end_year}?`))return;
+ const {error}=await db.from('academic_years').delete().eq('id',id);
+ if(error)return toast('Gagal menghapus: '+error.message);
+ await loadAcademicYears();toast('Tahun ajaran dihapus.');
+}
+
 function init(){let c=window.TEACH_OPT_CONFIG||{};if(!c.url||!c.anonKey){$('loginMessage').textContent='Konfigurasi Supabase belum diisi pada config.js';return}db=supabase.createClient(c.url,c.anonKey);db.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;user?start():showLogin()});db.auth.getSession().then(({data})=>data.session?(user=data.session.user,start()):showLogin())}
 function showLogin(){$('loginScreen').classList.remove('hidden');$('appScreen').classList.add('hidden')}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginMessage').textContent='';let {error}=await db.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error)$('loginMessage').textContent=error.message});
@@ -186,14 +287,14 @@ function togglePassword(){let p=$('loginPassword');p.type=p.type==='password'?'t
 async function registerAccount(){let email=$('loginEmail').value.trim(),password=$('loginPassword').value;if(!email||password.length<8)return toast('Isi email dan password minimal 8 karakter');let {error}=await db.auth.signUp({email,password});toast(error?error.message:'Pendaftaran dikirim. Cek email jika verifikasi diaktifkan.')}
 async function forgotPassword(){let email=$('loginEmail').value.trim();if(!email)return toast('Isi email terlebih dahulu');let {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin});toast(error?error.message:'Instruksi reset password dikirim jika email terdaftar.')}
 async function logout(){await db.auth.signOut();showLogin()}
-async function start(){ $('loginScreen').classList.add('hidden');$('appScreen').classList.remove('hidden');wireNav();await loadProfile();applyRoleUI();await refresh()}
+async function start(){ $('loginScreen').classList.add('hidden');$('appScreen').classList.remove('hidden');wireNav();await loadProfile();applyRoleUI();await refresh();await loadAcademicYears()}
 async function loadProfile(){let {data,error}=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();if(error)throw error;profile=data||{username:user.email,role:'guest'};document.querySelector('.topbar .text-sm.font-semibold').textContent=(profile.username||user.email)+' · '+(profile.role==='administrator'?'Administrator':'Guest')}
 function isAdmin(){return profile?.role==='administrator'}
 function applyRoleUI(){document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('hidden',!isAdmin()))}
 function wireNav(){document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page))}
-function page(p){if(p==='users'&&!isAdmin())return toast('Akses khusus Administrator');document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('page-'+p).classList.add('active');document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));$('pageTitle').textContent=({dashboard:'Dashboard',teachers:'Data Guru',subjects:'Mata Pelajaran',competencies:'Kompetensi Guru',actual:'Distribusi Aktual',simulation:'Simulasi Pilihan XI',analysis:'Analisis Beban',reports:'Laporan',imports:'Import / Ekspor',users:'Manajemen Akun'})[p];$('sidebar').classList.remove('open')}
+function page(p){if(['users','academic-years'].includes(p)&&!isAdmin())return toast('Akses khusus Administrator');document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('page-'+p).classList.add('active');document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));$('pageTitle').textContent=({dashboard:'Dashboard',teachers:'Data Guru',subjects:'Mata Pelajaran',competencies:'Kompetensi Guru',actual:'Distribusi Aktual',simulation:'Simulasi Pilihan XI',analysis:'Analisis Beban',reports:'Laporan',imports:'Import / Ekspor',users:'Manajemen Akun','academic-years':'Tahun Ajaran'})[p];$('sidebar').classList.remove('open');if(p==='academic-years')loadAcademicYears()}
 async function all(t,order='created_at'){let {data,error}=await db.from(t).select('*').order(order);if(error)throw error;return data||[]}
-async function refresh(){try{[teachers,subjects,competencies,assignments,scenarios]=await Promise.all([all('teachers','name'),all('subjects','name'),all('teacher_competencies'),all('teaching_assignments'),all('simulation_scenarios')]);fill();await loadScenario(false);render();$('connection').textContent='Terhubung'}catch(e){toast(e.message);$('connection').textContent='Periksa koneksi'}}
+async function refresh(){try{[teachers,subjects,competencies,assignments,scenarios]=await Promise.all([all('teachers','name'),all('subjects','name'),all('teacher_competencies'),all('teaching_assignments'),all('simulation_scenarios')]);fill();await loadScenario(false);render();$('connection').textContent='Terhubung';await loadAcademicYears()}catch(e){toast(e.message);$('connection').textContent='Periksa koneksi'}}
 function fill(){const opt=(a,f)=>a.map(x=>`<option value="${x.id}">${esc(f(x))}</option>`).join('');$('compTeacher').innerHTML=opt(teachers,x=>x.name);$('compSubject').innerHTML=opt(subjects,x=>x.name);$('demandSubject').innerHTML=opt(subjects.filter(x=>x.category==='elective'),x=>x.name);$('scenarioSelect').innerHTML='<option value="">Pilih skenario</option>'+opt(scenarios,x=>x.name)}
 function render(){renderTeachers();$('subjectRows').innerHTML=subjects.map(s=>`<tr><td>${esc(s.code||'')}</td><td>${esc(s.name)}</td><td>${s.category==='general'?'Umum':'Pilihan'}</td><td><button class="text-emerald-700" onclick="subjectModal('${s.id}')">Edit</button> · <button class="text-rose-600" onclick="del('subjects','${s.id}')">Hapus</button></td></tr>`).join('');$('competencyRows').innerHTML=competencies.map(c=>`<div class="border rounded-lg p-3 flex justify-between text-sm">${esc(teachers.find(t=>t.id===c.teacher_id)?.name||'')} — ${esc(subjects.find(s=>s.id===c.subject_id)?.name||'')}<button class="text-rose-600" onclick="del('teacher_competencies','${c.id}')">Hapus</button></div>`).join('');$('actualRows').innerHTML=assignments.map(a=>`<tr><td>${esc(teachers.find(t=>t.id===a.teacher_id)?.name||'')}</td><td>${esc(subjects.find(s=>s.id===a.subject_id)?.name||'')}</td><td>${a.grade}</td><td>${a.assignment_type}</td><td>${esc(a.group_code||'')}</td><td>${a.jp}</td><td><button class="text-emerald-700" onclick="assignmentModal('${a.id}')">Edit</button> · <button class="text-rose-600" onclick="del('teaching_assignments','${a.id}')">Hapus</button></td></tr>`).join('');renderAnalysis();renderDashboard();renderImports();if(isAdmin())renderUsers()}
 function teacherTotals(){let m={};teachers.forEach(t=>m[t.id]={actual:0,sim:0});assignments.forEach(a=>{if(m[a.teacher_id])m[a.teacher_id].actual+=+a.jp});simAlloc.forEach(a=>{if(m[a.teacher_id])m[a.teacher_id].sim+=a.jp});return m}
