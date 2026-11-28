@@ -246,7 +246,7 @@ function academicYearModal(id){
    <div><label>Tahun Mulai </label><input id="yearStart" type="number" min="2000" max="2098" value="${sy}" required></div>
    <div><label>Tahun Selesai </label><input id="yearEnd" type="number" min="2001" max="2099" value="${ey}" required></div>
   </div>
-  <div class="mt-3"><label>Catatan (opsional)</label><input id="yearNotes" maxlength="180" value="${esc(y.notes||'')}" placeholder="Contoh: Tahun ajaran reguler"></div>
+  <div class="mt-3"><label>Catatan (opsional) </label><input id="yearNotes" maxlength="180" value="${esc(y.notes||'')}" placeholder="Contoh: Tahun ajaran reguler"></div>
   <label class="flex items-center gap-2 mt-4"><input id="yearActive" type="checkbox" ${y.is_active||(!id&&!current)?'checked':''}> Jadikan tahun ajaran aktif</label>
  `,async()=>{
   try{
